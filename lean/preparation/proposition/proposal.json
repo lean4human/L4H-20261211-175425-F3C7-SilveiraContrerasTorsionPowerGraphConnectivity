@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A torsion group is a group in which every element has finite order.",
+      "id": "torsion-groups",
+      "lean_fragment": "∀ (G : Type) [Group G], (∀ x : G, IsOfFinOrder x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a torsion group with cyclic center $Z(G)$. Must its proper generalized power graph $\\mathcal{P}_{\\bullet}^{*}(G)$ be connected and have diameter at most $4$?",
+      "id": "cyclic-center",
+      "lean_fragment": "IsCyclic (Subgroup.center G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proper generalized power graph is undirected and has vertex set $G\\setminus\\{1\\}$.",
+      "id": "proper-vertices",
+      "lean_fragment": "let graph : SimpleGraph {x : G // x ≠ 1} :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\ny=(g_1^{-1}xg_1)\\cdots(g_k^{-1}xg_k)\n\\quad\\text{or}\\quad\nx=(g_1^{-1}yg_1)\\cdots(g_k^{-1}yg_k).\n$$\n\nEach product is taken in the displayed order.",
+      "id": "ordered-conjugate-products",
+      "lean_fragment": "let conjugateProduct := fun (a : G) (gs : List G) =>\n        (gs.map fun g => g⁻¹ * a * g).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct vertices $x$ and $y$ are adjacent exactly when there are an integer $k\\geq 1$ and elements $g_1,\\ldots,g_k\\in G$ such that\n\n$$\ny=(g_1^{-1}xg_1)\\cdots(g_k^{-1}xg_k)\n\\quad\\text{or}\\quad\nx=(g_1^{-1}yg_1)\\cdots(g_k^{-1}yg_k).\n$$",
+      "id": "undirected-adjacency",
+      "lean_fragment": "Adj := fun x y => x ≠ y ∧\n            ((∃ gs : List G, conjugateProduct x.val gs = y.val) ∨\n              (∃ gs : List G, conjugateProduct y.val gs = x.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must its proper generalized power graph $\\mathcal{P}_{\\bullet}^{*}(G)$ be connected and have diameter at most $4$?",
+      "id": "connectivity-and-diameter",
+      "lean_fragment": "graph.Connected ∧ graph.ediam ≤ 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7d41498c33be33fe8a6044b13c3d0f1bd7e7bb9",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states the affirmative extension for the undirected graph on nonidentity elements. The cited counterexample gives a disconnected graph under both hypotheses.",
+      "credit": "Danilo Silveira and Yerko Contreras Rojas posed the question in their preprint. Trureturing contributors at The Omega Institute supplied the cited formal counterexample.",
+      "motivation": "The authors ask whether finite order of every element suffices for their connectivity and diameter assertion when the center is cyclic.",
+      "statement": "Let $G$ be a torsion group with cyclic center $Z(G)$. Must its proper generalized power graph $\\mathcal{P}_{\\bullet}^{*}(G)$ be connected and have diameter at most $4$?",
+      "title": "Silveira and Contreras Rojas’s question on connectivity for torsion groups with cyclic center"
+    },
+    "zh": {
+      "contribution": "命题完整表达原问题的肯定结论，所用无向图的顶点为全部非单位元。所引形式化反例满足两项群论假设，而真广义幂图不连通。",
+      "credit": "原问题由 Danilo Silveira 与 Yerko Contreras Rojas 在预印本中提出。所引形式化反例由 The Omega Institute 的 Trureturing 贡献者提供。",
+      "motivation": "作者询问当群的中心为循环群时，每个元素都有有限阶是否足以保证真广义幂图连通且直径至多为四。",
+      "statement": "设 $G$ 是挠群，且其中心 $Z(G)$ 为循环群。问 $G$ 的真广义幂图 $\\mathcal{P}_{\\bullet}^{*}(G)$ 是否必然连通且直径至多为 $4$？",
+      "title": "Silveira 与 Contreras Rojas 关于循环中心挠群的真广义幂图连通性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-175425-F3C7-SilveiraContrerasTorsionPowerGraphConnectivity",
+  "review_scope": {
+    "boundary_cases": "The empty ordered product cannot produce a nonidentity vertex. Mathlib connectedness requires a vertex, and the cited counterexample has two distinct proper vertices.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition asserts that the proper generalized power graph is connected and has diameter at most four.",
+      "correspondence": "The target implements the two group conditions, the source graph on the nonidentity subtype, and both parts of the stated conclusion.",
+      "definitions": "On page one a directed edge is given by an ordered product of conjugates. Forgetting directions and deleting the identity gives the proper undirected graph.",
+      "hypotheses": "Every element has finite order, and the center of the same universally quantified group is cyclic.",
+      "reviewer": "site-review-nMhOC4McRI5Dh-2KtWVln6c7nYNjSDNtlltlrUkxcHo",
+      "scope": "This covers the whole of Problem Four dot Three. The full-graph completeness question and the question on prime-power subgroups have their own original statements.",
+      "source_statement": "Problem Four dot Three on page nine asks whether torsion can replace finiteness of the whole group in the second item of Theorem Four dot Two."
+    },
+    "dependencies": "The target uses Mathlib for element order, subgroup center, cyclicity, ordered list products, simple graph connectedness, and extended diameter. The fixed refutation is a separate citation.",
+    "domains": "The target ranges over groups in Lean’s base type universe. The countable counterexample there also refutes the mathematical assertion over arbitrary groups.",
+    "nonvacuity": "The cyclic group of order two satisfies the hypotheses. The cited countergroup also satisfies both and exhibits a central involution isolated from a distinct proper vertex.",
+    "preparer": "site-publication-b7d41498c33be33fe8a6044b13c3d0f1bd7e7bb9",
+    "reviewer": "site-review-nMhOC4McRI5Dh-2KtWVln6c7nYNjSDNtlltlrUkxcHo",
+    "source_sha256": "d0c8b28e2fe16ea6af1e2ee24a03a2e7289a859c88d383fc076e3c6ab8fe756a",
+    "target_digest": "be72bc7cd83cf5ea79a05046c8ed3914d728268450e945273cd256a4bec568b0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Danilo Silveira",
+      "Yerko Contreras Rojas"
+    ],
+    "locator": "Section Four, Problem Four dot Three, on printed and PDF page nine. It refers to item two of Theorem Four dot Two, stated on page eight.",
+    "path": "README.md",
+    "prior_credit": "Danilo Silveira and Yerko Contreras Rojas posed the question and stated the finite-group theorem. Trureturing contributors at The Omega Institute supplied the formal counterexample. It is a torsion group with cyclic center whose proper generalized power graph has an isolated central involution and a second vertex.",
+    "revision": "b7d41498c33be33fe8a6044b13c3d0f1bd7e7bb9",
+    "sha256": "d0c8b28e2fe16ea6af1e2ee24a03a2e7289a859c88d383fc076e3c6ab8fe756a"
+  },
+  "source_digest": "d0c8b28e2fe16ea6af1e2ee24a03a2e7289a859c88d383fc076e3c6ab8fe756a",
+  "sources": {
+    "README.md": {
+      "sha256": "d0c8b28e2fe16ea6af1e2ee24a03a2e7289a859c88d383fc076e3c6ab8fe756a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G], (∀ x : G, IsOfFinOrder x) →\n    IsCyclic (Subgroup.center G) →\n      let conjugateProduct := fun (a : G) (gs : List G) =>\n        (gs.map fun g => g⁻¹ * a * g).prod\n      let graph : SimpleGraph {x : G // x ≠ 1} :=\n        { Adj := fun x y => x ≠ y ∧\n            ((∃ gs : List G, conjugateProduct x.val gs = y.val) ∨\n              (∃ gs : List G, conjugateProduct y.val gs = x.val))\n          symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n          loopless := ⟨fun _ h => h.1 rfl⟩ }\n      graph.Connected ∧ graph.ediam ≤ 4\n",
+    "state": "preparing",
+    "target_digest": "be72bc7cd83cf5ea79a05046c8ed3914d728268450e945273cd256a4bec568b0"
+  },
+  "target_id": "proposition"
+}

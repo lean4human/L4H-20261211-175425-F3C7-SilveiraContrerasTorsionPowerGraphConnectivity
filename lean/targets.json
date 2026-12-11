@@ -24,6 +24,30 @@
           "value": "这个问题检验当群的中心为循环群时，每个元素均具有限阶是否足以保证其真广义幂图连通且直径至多为四。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty ordered product cannot produce a nonidentity vertex. Mathlib connectedness requires a vertex, and the cited counterexample has two distinct proper vertices.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition asserts that the proper generalized power graph is connected and has diameter at most four.",
+          "correspondence": "The target implements the two group conditions, the source graph on the nonidentity subtype, and both parts of the stated conclusion.",
+          "definitions": "On page one a directed edge is given by an ordered product of conjugates. Forgetting directions and deleting the identity gives the proper undirected graph.",
+          "hypotheses": "Every element has finite order, and the center of the same universally quantified group is cyclic.",
+          "reviewer": "site-review-nMhOC4McRI5Dh-2KtWVln6c7nYNjSDNtlltlrUkxcHo",
+          "scope": "This covers the whole of Problem Four dot Three. The full-graph completeness question and the question on prime-power subgroups have their own original statements.",
+          "source_statement": "Problem Four dot Three on page nine asks whether torsion can replace finiteness of the whole group in the second item of Theorem Four dot Two."
+        },
+        "dependencies": "The target uses Mathlib for element order, subgroup center, cyclicity, ordered list products, simple graph connectedness, and extended diameter. The fixed refutation is a separate citation.",
+        "domains": "The target ranges over groups in Lean’s base type universe. The countable counterexample there also refutes the mathematical assertion over arbitrary groups.",
+        "evidence": {
+          "audit_sha256": "3fd6cf02e96d8408d2273df82b0d498b3bb4e6c6d5335639267a0dd5620e8cdb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f0dbea4378fdef23f0d94cbfa5d06f1261244e22bb5de64ae6ca4abd1334b9fd"
+        },
+        "nonvacuity": "The cyclic group of order two satisfies the hypotheses. The cited countergroup also satisfies both and exhibits a central involution isolated from a distinct proper vertex.",
+        "preparer": "site-publication-b7d41498c33be33fe8a6044b13c3d0f1bd7e7bb9",
+        "reviewer": "site-review-nMhOC4McRI5Dh-2KtWVln6c7nYNjSDNtlltlrUkxcHo",
+        "source_sha256": "d0c8b28e2fe16ea6af1e2ee24a03a2e7289a859c88d383fc076e3c6ab8fe756a",
+        "target_digest": "be72bc7cd83cf5ea79a05046c8ed3914d728268450e945273cd256a4bec568b0"
+      },
       "source": {
         "authors": [
           "Danilo Silveira",
@@ -35,7 +59,7 @@
         "revision": "b7d41498c33be33fe8a6044b13c3d0f1bd7e7bb9",
         "sha256": "d0c8b28e2fe16ea6af1e2ee24a03a2e7289a859c88d383fc076e3c6ab8fe756a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be72bc7cd83cf5ea79a05046c8ed3914d728268450e945273cd256a4bec568b0"
     }
   }
