@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The identity has order one. The condition allows infinite groups whose individual elements have finite order.",
+      "clause": "torsion-groups",
+      "conclusion": "Each group meeting both conditions is asserted to have a connected proper graph with diameter at most four.",
+      "definitions": "The group instance supplies the operation and IsOfFinOrder expresses ordinary elementwise torsion.",
+      "dependencies": "The predicate uses the Mathlib definition of finite element order and the group instance bound in the target.",
+      "hypotheses": "Problem Four dot Three replaces finiteness of the whole group in the second item of Theorem Four dot Two by torsion.",
+      "nonvacuity": "The cyclic group of order two and the countergroup from the cited formal refutation both satisfy the two group hypotheses.",
+      "quantifiers": "The outer binder ranges over groups, and every element of the given group must have finite order.",
+      "scope_and_credit": "Silveira and Contreras Rojas pose this replacement of the group hypothesis in the original preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A trivial center is cyclic, and the condition also permits nontrivial cyclic centers such as one of order two.",
+      "clause": "cyclic-center",
+      "conclusion": "A group satisfying both conditions is asserted to have a connected proper graph with diameter at most four.",
+      "definitions": "Subgroup.center consists of elements commuting with the group and IsCyclic requires a single generator.",
+      "dependencies": "The target uses the Mathlib subgroup center and cyclic group predicate on the induced group structure.",
+      "hypotheses": "The cyclic-center hypothesis from the second item of Theorem Four dot Two is retained alongside the new torsion condition.",
+      "nonvacuity": "The cited countergroup has center of order two, so it genuinely meets the cyclic-center hypothesis.",
+      "quantifiers": "For each group in the outer quantifier, cyclicity is required of the center of that same group.",
+      "scope_and_credit": "The authors cover torsion groups with trivial center in the first theorem item. Their question addresses the cyclic-center condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group has an empty vertex subtype. The article leaves its connectedness convention implicit and Mathlib requires a vertex.",
+      "clause": "proper-vertices",
+      "conclusion": "Paths for connectedness and shortest-path distances use only vertices of the proper graph.",
+      "definitions": "The subtype is the vertex set of the induced undirected graph obtained by deleting the identity vertex.",
+      "dependencies": "The Mathlib simple graph and its connectedness and diameter are formed over the nonidentity subtype.",
+      "hypotheses": "The ambient group must be torsion with cyclic center. Both endpoints of every edge belong to the nonidentity subtype.",
+      "nonvacuity": "The fixed counterexample has two distinct proper vertices, so its disconnection holds under either empty-graph convention.",
+      "quantifiers": "Each graph vertex is an element of the quantified group equipped with the condition that it differs from the identity.",
+      "scope_and_credit": "Section One of the source preprint defines the proper graph by inducing on the vertices other than the identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list multiplies to the identity and therefore never produces a proper endpoint of an edge.",
+      "clause": "ordered-conjugate-products",
+      "conclusion": "Mapping over the list and multiplying it in order implements the product displayed in the source edge definition.",
+      "definitions": "Each ordered conjugate has the inverse of the conjugator on the left and that conjugator on the right.",
+      "dependencies": "The product uses group inversion and multiplication with the standard ordered list product.",
+      "hypotheses": "The list elements are elements of the given group, and a successful list must produce a nonidentity endpoint.",
+      "nonvacuity": "A one-element list gives an edge witness whenever a conjugate of the starting vertex is a distinct proper vertex.",
+      "quantifiers": "Each witness is a finite list of conjugators drawn from the ambient group, for one base element of an edge.",
+      "scope_and_credit": "Section One defines the directed edge through conjugate products. Forgetting orientation gives the undirected relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated endpoints cannot be adjacent. The empty list cannot reach either proper endpoint.",
+      "clause": "undirected-adjacency",
+      "conclusion": "Swapping the endpoints exchanges the two disjuncts, and the distinctness test excludes loops.",
+      "definitions": "The adjacency predicate joins distinctness with the disjunction of the two ordered conjugate product relations.",
+      "dependencies": "The clause uses the local ordered product and the Mathlib simple-graph fields for symmetry and absence of loops.",
+      "hypotheses": "Both vertices are nonidentity elements, and each list witness consists of elements of the same ambient group.",
+      "nonvacuity": "A generator of a cyclic group of order three reaches its distinct square by using two identity conjugators.",
+      "quantifiers": "For any two distinct proper vertices, one existential list witness in either direction suffices for adjacency.",
+      "scope_and_credit": "The disjunction implements the source preprint’s definition of the undirected graph after forgetting arc orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single-vertex graph has diameter zero. The cited disconnected graph has two distinct proper vertices.",
+      "clause": "connectivity-and-diameter",
+      "conclusion": "The exact conclusion conjoins connectedness with an inclusive diameter bound of four.",
+      "definitions": "Mathlib connectedness requires nonemptiness and pairwise reachability. Extended diameter bounds the shortest-path distances.",
+      "dependencies": "The target uses Mathlib Connected and ediam. The registered refutation establishes failure of the first conjunct.",
+      "hypotheses": "The conclusion uses both torsion and cyclic center in the affirmative reading of Problem Four dot Three.",
+      "nonvacuity": "The cited central involution is isolated while a second proper vertex exists, so the connectedness conjunct fails.",
+      "quantifiers": "The two conclusions refer to the same proper graph of every group satisfying both group hypotheses.",
+      "scope_and_credit": "The question belongs to Silveira and Contreras Rojas. The cited fixed Trureturing declaration gives the negative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f0dbea4378fdef23f0d94cbfa5d06f1261244e22bb5de64ae6ca4abd1334b9fd",
+  "repository": "lean4human/L4H-20261211-175425-F3C7-SilveiraContrerasTorsionPowerGraphConnectivity",
+  "reviewer_operation": "site-review-nMhOC4McRI5Dh-2KtWVln6c7nYNjSDNtlltlrUkxcHo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page one defines the directed, undirected and proper generalized power graphs. Problem Four dot Three on page nine cites the second item of Theorem Four dot Two, stated on page eight. Substituting finite order of every element for finiteness of the group retains the cyclic center and the connectedness and diameter requirements on the proper undirected graph. The cited Trureturing theorem refutes the complete affirmative assertion by disconnection in a group satisfying both hypotheses.",
+  "source_digest": "d0c8b28e2fe16ea6af1e2ee24a03a2e7289a859c88d383fc076e3c6ab8fe756a",
+  "target_id": "proposition"
+}
