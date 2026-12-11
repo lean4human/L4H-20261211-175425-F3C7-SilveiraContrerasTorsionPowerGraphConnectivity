@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-175425-F3C7-SilveiraContrerasTorsionPowerGraphConnectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a torsion group with cyclic center $Z(G)$. Must its proper generalized power graph $\\mathcal{P}_{\\bullet}^{*}(G)$ be connected and have diameter at most $4$?",
+          "title": "Silveira and Contreras Rojas’s question on connectivity for torsion groups with cyclic center",
+          "value": "The question tests whether finite order of every element suffices for the connectivity and diameter theorem when the center is cyclic."
+        },
+        "zh": {
+          "statement": "设 $G$ 是挠群，且其中心 $Z(G)$ 为循环群。问 $G$ 的真广义幂图 $\\mathcal{P}_{\\bullet}^{*}(G)$ 是否必然连通且直径至多为 $4$？",
+          "title": "Silveira 与 Contreras Rojas 关于循环中心挠群的真广义幂图连通性问题",
+          "value": "这个问题检验当群的中心为循环群时，每个元素均具有限阶是否足以保证其真广义幂图连通且直径至多为四。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Danilo Silveira",
+          "Yerko Contreras Rojas"
+        ],
+        "locator": "Section Four, Problem Four dot Three, on printed and PDF page nine. It refers to item two of Theorem Four dot Two, stated on page eight.",
+        "path": "README.md",
+        "prior_credit": "Danilo Silveira and Yerko Contreras Rojas posed the question and stated the finite-group theorem. Trureturing contributors at The Omega Institute supplied the formal counterexample. It is a torsion group with cyclic center whose proper generalized power graph has an isolated central involution and a second vertex.",
+        "revision": "b7d41498c33be33fe8a6044b13c3d0f1bd7e7bb9",
+        "sha256": "d0c8b28e2fe16ea6af1e2ee24a03a2e7289a859c88d383fc076e3c6ab8fe756a"
+      },
+      "state": "preparing",
+      "target_digest": "be72bc7cd83cf5ea79a05046c8ed3914d728268450e945273cd256a4bec568b0"
+    }
+  }
 }
